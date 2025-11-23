@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AVERÓ Bangladesh – Premium Shoes & Lifestyle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #05040a;
+      --bg-soft: #101020;
+      --card-bg: #f9fafb;
+      --accent: #ffcc33;
+      --accent-strong: #ffb300;
+      --accent-soft: rgba(255, 204, 51, 0.16);
+      --text-main: #f9fafb;
+      --text-soft: #9ca3af;
+      --border-soft: rgba(148, 163, 184, 0.28);
+      --danger: #f97373;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 25px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #201b3f 0, #05040a 52%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    /* NAVBAR */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffdd66 0, #ffb800 40%, #7a5200 90%);
+      box-shadow: 0 0 45px rgba(255, 204, 51, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .brand-logo img {
+      max-width: 80%;
+      max-height: 80%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.6));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-text h1 {
+      letter-spacing: 0.24em;
+      font-weight: 500;
+      font-size: 1.3rem;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      letter-spacing: 0.18em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .nav-links a {
+      padding: 5px 8px;
+      border-radius: 999px;
+      transition: background 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text-main);
+    }
+
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.9);
+    }
+
+    .cart-button {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 16px;
+      background: linear-gradient(135deg, #ffdd66, #ffb300);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1f2933;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cart-count {
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #111827;
+      color: var(--accent);
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-inline: 4px;
+    }
+
+    @media (max-width: 820px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 540px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+      }
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.4fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .hero-main {
+      position: relative;
+      background: radial-gradient(circle at top left, #ffc94d33, transparent 56%),
+        linear-gradient(135deg, #111322, #05060a);
+      border-radius: var(--radius-xl);
+      padding: 22px 20px 20px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-soft);
+      margin-bottom: 9px;
+    }
+
+    .hero-kicker strong {
+      color: #fde68a;
+    }
+
+    .hero-main h2 {
+      font-size: 1.9rem;
+      line-height: 1.2;
+      max-width: 520px;
+      margin-bottom: 8px;
+    }
+
+    .hero-main p {
+      max-width: 420px;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 18px;
+      background: linear-gradient(135deg, #ffdd66, #ffb300);
+      color: #1f2933;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 20px 35px rgba(251, 191, 36, 0.45);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 8px 16px;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .hero-stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-stat strong {
+      font-size: 1rem;
+      color: #fef9c3;
+    }
+
+    .hero-banner {
+      position: absolute;
+      right: -5%;
+      bottom: -12%;
+      width: 280px;
+      height: 280px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 10%, #ffffff, #fef3c7 30%, #facc15 60%, #92400e 100%);
+      transform: rotate(-16deg);
+      filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.75));
+    }
+
+    .hero-banner::after {
+      content: "AVERÓ";
+      position: absolute;
+      inset: 40% 12%;
+      text-align: center;
+      letter-spacing: 0.2em;
+      font-weight: 500;
+      font-size: 0.7rem;
+      color: rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-card {
+      flex: 1;
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      background: linear-gradient(135deg, #020617, #0b1120);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.8);
+    }
+
+    .hero-card h3 {
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+
+    .hero-pill {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-banner {
+        display: none;
+      }
+    }
+
+    /* CATEGORY STRIP */
+    .category-strip {
+      margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-soft);
+      padding: 12px 12px 10px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .category-strip-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .category-strip-title strong {
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .category-list {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .category-card {
+      flex: 0 0 auto;
+      min-width: 150px;
+      border-radius: 999px;
+      padding: 7px 12px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      font-size: 0.8rem;
+    }
+
+    .category-card span {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+    }
+
+    .category-card:hover {
+      background: rgba(251, 191, 36, 0.1);
+      border-color: rgba(251, 191, 36, 0.7);
+      transform: translateY(-1px);
+    }
+
+    /* FILTERS ABOVE GRID */
+    .filters {
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .filter-label {
+      color: var(--text-soft);
+    }
+
+    .filter-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 6px 10px;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #ffdd66, #ffb300);
+      color: #111827;
+      border-color: transparent;
+      box-shadow: 0 10px 20px rgba(251, 191, 36, 0.35);
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(251, 191, 36, 0.7);
+    }
+
+    .filters-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 2px 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.78rem;
+      padding: 4px 5px;
+      width: 150px;
+    }
+
+    .search-box span {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .select {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      padding: 5px 9px;
+    }
+
+    @media (max-width: 720px) {
+      .filters {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filters-right {
+        margin-left: 0;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .search-box {
+        flex: 1;
+      }
+      .search-box input {
+        width: 100%;
+      }
+    }
+
+    /* PRODUCTS */
+    .products-section {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-soft);
+      padding: 14px 14px 18px;
+      box-shadow: 0 26px 70px rgba(15, 23, 42, 0.95);
+    }
+
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .products-header h2 {
+      font-size: 1.05rem;
+    }
+
+    .products-header span {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -35%;
+      background: radial-gradient(circle at 20% 0, #fde68a, transparent 55%),
+        radial-gradient(circle at 90% 90%, #e5e7eb, transparent 55%);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .badge-sale {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      z-index: 2;
+      background: #dc2626;
+      color: #fef2f2;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 999px;
+      box-shadow: 0 10px 18px rgba(220, 38, 38, 0.5);
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      z-index: 2;
+      background: #111827;
+      color: #e5e7eb;
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
+
+    .product-img-wrap {
+      background: var(--accent-soft);
+      border-radius: 14px;
+      padding: 18px 8px 10px;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 8px 18px;
+      border-radius: 999px;
+      border: 1px dashed rgba(251, 191, 36, 0.5);
+      transform: skewX(-16deg);
+      opacity: 0.7;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      transform: translateY(10px);
+      filter: drop-shadow(0 18px 24px rgba(15, 23, 42, 0.75));
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .product-tagline {
+      font-size: 0.72rem;
+      color: #6b7280;
+    }
+
+    .pill-category {
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #111827;
+      color: #f9fafb;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      height: fit-content;
+      margin-top: 2px;
+    }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .price-current {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .price-old {
+      font-size: 0.78rem;
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+
+    .price-off {
+      font-size: 0.72rem;
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    .price-note {
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    .btn-add {
+      border-radius: 999px;
+      border: none;
+      background: #111827;
+      color: #f9fafb;
+      font-size: 0.78rem;
+      padding: 7px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.12s;
+    }
+
+    .btn-add span {
+      font-size: 1rem;
+      transform: translateY(-0.5px);
+    }
+
+    .btn-add:hover {
+      transform: translateY(-1px);
+      background: #020617;
+      box-shadow: 0 12px 22px rgba(15, 23, 42, 0.5);
+    }
+
+    .card-footer-row {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    .card-footer-row button {
+      border: none;
+      background: transparent;
+      color: #4b5563;
+      text-decoration: underline;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    /* CART PANEL */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      z-index: 40;
+    }
+
+    .cart-backdrop.show {
+      display: flex;
+    }
+
+    .cart-panel {
+      width: 360px;
+      max-width: 100%;
+      height: 100%;
+      background: #020617;
+      border-left: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: -22px 0 50px rgba(0, 0, 0, 0.85);
+      padding: 14px 14px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .cart-header h2 {
+      font-size: 1rem;
+    }
+
+    .cart-header small {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .cart-close-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 4px 9px;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .cart-list {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 12px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr) auto;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(31, 41, 55, 0.85);
+    }
+
+    .cart-thumb {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #020617;
+    }
+
+    .cart-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cart-name {
+      font-size: 0.8rem;
+    }
+
+    .cart-meta {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+    }
+
+    .cart-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .cart-price {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      overflow: hidden;
+      font-size: 0.72rem;
+    }
+
+    .qty-controls button {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+
+    .qty-controls span {
+      min-width: 18px;
+      text-align: center;
+      padding-inline: 4px;
+    }
+
+    .cart-remove {
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      font-size: 0.7rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .cart-footer {
+      border-top: 1px solid rgba(55, 65, 81, 0.95);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+
+    .cart-row strong {
+      font-size: 0.9rem;
+    }
+
+    .coupon-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .coupon-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      outline: none;
+    }
+
+    .coupon-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 10px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .checkout-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 12px;
+      background: linear-gradient(135deg, #ffdd66, #ffb300);
+      color: #1f2933;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 14px 32px rgba(251, 191, 36, 0.5);
+    }
+
+    .checkout-note {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+    }
+
+    footer {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header>
+      <div class="brand">
+        <div class="brand-logo">
+          <!-- Put logo.png in same folder as index.html in GitHub -->
+          <img src="logo.png" alt="AVERO logo" />
+        </div>
+        <div class="brand-text">
+          <h1>AVERÓ</h1>
+          <span>Premium leather & lifestyle shoes</span>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-links">
+          <a href="#hero">Home</a>
+          <a href="#categories">Categories</a>
+          <a href="#products">New Arrivals</a>
+          <a href="#products">Hot Deals</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            Same-day dispatch in Dhaka
+          </div>
+          <button class="cart-button" id="openCartBtn">
+            <span>Cart</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-main">
+        <div class="hero-kicker">
+          <span>🇧🇩</span>
+          <span>Official AVERÓ Bangladesh launch · <strong>Intro Offer 30% OFF</strong></span>
+        </div>
+        <h2>RichKid style. AVERÓ attitude. Built for Bangladeshi streets.</h2>
+        <p>
+          Discover 100+ curated pairs of sneakers, loafers, boots and heels.
+          Soft interiors, bold designs and durable soles tuned for our roads, weather and lifestyle.
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn-primary" onclick="scrollToProducts()">Shop all hot deals</button>
+          <button class="btn-ghost" onclick="scrollToCategories()">Browse by category</button>
+        </div>
+        <div class="hero-stat-row">
+          <div class="hero-stat">
+            <strong>100+</strong>
+            <span>Pairs ready to ship</span>
+          </div>
+          <div class="hero-stat">
+            <strong>7-Day</strong>
+            <span>Comfort assurance</span>
+          </div>
+          <div class="hero-stat">
+            <strong>39–46</strong>
+            <span>Size coverage</span>
+          </div>
+        </div>
+        <div class="hero-banner" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-side">
+        <div class="hero-card">
+          <h3>Why AVERÓ feels different.</h3>
+          <p>
+            Every pair is carefully curated with cushioning, grip and everyday durability in mind.
+            From campus to café to corporate – one pair for your whole day.
+          </p>
+          <div class="hero-pills">
+            <span class="hero-pill">Soft foam or air soles</span>
+            <span class="hero-pill">Hand-checked finishing</span>
+            <span class="hero-pill">Lifestyle & sports designs</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Ordering is simple.</h3>
+          <p>
+            Pick your favourite pairs, add to cart, confirm your details. Cash on delivery available for selected areas.
+          </p>
+          <div class="hero-pills">
+            <span class="hero-pill">COD (selected zones)</span>
+            <span class="hero-pill">Secure online payment (future)</span>
+            <span class="hero-pill">WhatsApp confirmation (future)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY STRIP -->
+    <section class="category-strip" id="categories">
+      <div class="category-strip-title">
+        <strong>Shop by vibe</strong>
+        <span>Tap a category to instantly filter products.</span>
+      </div>
+      <div class="category-list">
+        <div class="category-card" data-cat="men-sneakers">
+          Men’s Sneakers
+          <span>Street & daily wear</span>
+        </div>
+        <div class="category-card" data-cat="men-formal">
+          Men’s Formal
+          <span>Office & events</span>
+        </div>
+        <div class="category-card" data-cat="men-loafers">
+          Men’s Loafers
+          <span>Slip-on comfort</span>
+        </div>
+        <div class="category-card" data-cat="men-boots">
+          Men’s Boots
+          <span>Rugged & high-ankle</span>
+        </div>
+        <div class="category-card" data-cat="women-heels">
+          Women’s Heels
+          <span>Party & reception</span>
+        </div>
+        <div class="category-card" data-cat="women-sneakers">
+          Women’s Sneakers
+          <span>Sporty casual</span>
+        </div>
+        <div class="category-card" data-cat="women-sandals">
+          Women’s Sandals
+          <span>Light everyday</span>
+        </div>
+        <div class="category-card" data-cat="unisex-running">
+          Unisex Running
+          <span>Gym & track</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER + PRODUCTS -->
+    <section class="products-section" id="products">
+      <div class="products-header">
+        <div>
+          <h2>AVERÓ Hot Deals & New Arrivals</h2>
+          <span id="productCountLabel">Loading collection…</span>
+        </div>
+      </div>
+
+      <div class="filters">
+        <span class="filter-label">Gender:</span>
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="men">Men</button>
+        <button class="filter-btn" data-filter="women">Women</button>
+        <button class="filter-btn" data-filter="unisex">Unisex</button>
+
+        <span class="filter-label" style="margin-left:8px;">Type:</span>
+        <button class="filter-btn" data-filter="men-sneakers">Sneakers</button>
+        <button class="filter-btn" data-filter="men-formal">Formal</button>
+        <button class="filter-btn" data-filter="men-loafers">Loafers</button>
+        <button class="filter-btn" data-filter="men-boots">Boots</button>
+        <button class="filter-btn" data-filter="women-heels">Heels</button>
+        <button class="filter-btn" data-filter="women-sandals">Sandals</button>
+        <button class="filter-btn" data-filter="unisex-running">Running</button>
+
+        <div class="filters-right">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search AVERÓ shoes…"
+            />
+            <span>⌕</span>
+          </div>
+          <select class="select" id="sortSelect">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="discount-desc">Biggest discount</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> AVERÓ Bangladesh. All rights reserved. · Demo
+      front-end built for your GitHub Pages store.
+    </footer>
+  </div>
+
+  <!-- CART -->
+  <div class="cart-backdrop" id="cartBackdrop">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <div>
+          <h2>Your AVERÓ cart</h2>
+          <small id="cartSubtitle">No pairs added yet.</small>
+        </div>
+        <button class="cart-close-btn" id="closeCartBtn">Close</button>
+      </div>
+      <div class="cart-list" id="cartList"></div>
+      <div class="cart-footer">
+        <div class="cart-row">
+          <span>Items</span>
+          <span id="cartItemsCount">0</span>
+        </div>
+        <div class="cart-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">৳0</span>
+        </div>
+        <div class="cart-row">
+          <span>Coupon savings</span>
+          <span id="cartCouponDiscount">৳0</span>
+        </div>
+        <div class="cart-row">
+          <strong>Estimated total</strong>
+          <strong id="cartTotal">৳0</strong>
+        </div>
+        <div>
+          <small style="font-size:0.72rem;color:#9ca3af;">
+            Use coupon <strong>AVERO10</strong> for extra 10% off (demo).
+          </small>
+          <div class="coupon-row">
+            <input
+              type="text"
+              id="couponInput"
+              class="coupon-input"
+              placeholder="Enter coupon code"
+            />
+            <button class="coupon-btn" id="applyCouponBtn">Apply</button>
+          </div>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">
+          Checkout (demo only)
+        </button>
+        <p class="checkout-note">
+          This is a front-end demo cart. Connect it to your backend, WhatsApp
+          order form or payment gateway (SSLCommerz, bKash, Nagad) to make it live.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Helper scroll functions ---
+    function scrollToProducts() {
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    }
+    function scrollToCategories() {
+      document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // ========= PRODUCT DATA (100 PAIRS) =========
+    // NOTE: Replace `image` URLs with your own hosted product images.
+    const placeholderSneaker =
+      "https://via.placeholder.com/600x600.png?text=AVERO+Sneaker";
+    const placeholderFormal =
+      "https://via.placeholder.com/600x600.png?text=AVERO+Formal";
+    const placeholderBoot =
+      "https://via.placeholder.com/600x600.png?text=AVERO+Boot";
+    const placeholderHeel =
+      "https://via.placeholder.com/600x600.png?text=AVERO+Heel";
+    const placeholderSandal =
+      "https://via.placeholder.com/600x600.png?text=AVERO+Sandal";
+    const placeholderRun =
+      "https://via.placeholder.com/600x600.png?text=AVERO+Running";
+
+    const products = [];
+
+    function addBatch(baseId, count, config) {
+      const {
+        baseName,
+        gender,
+        category,
+        tagline,
+        price,
+        discountPrice,
+        image,
+        tag,
+      } = config;
+      for (let i = 1; i <= count; i++) {
+        products.push({
+          id: baseId + i,
+          name: `${baseName} 0${i}`,
+          gender,
+          category,
+          tagline,
+          price,
+          discountPrice,
+          image,
+          tag,
+        });
+      }
+    }
+
+    // 10 groups x 10 products = 100
+    addBatch(0, 10, {
+      baseName: "Avero Streetline Sneaker",
+      gender: "men",
+      category: "men-sneakers",
+      tagline: "Daily sneakers inspired by RichKid street style.",
+      price: 3290,
+      discountPrice: 2490,
+      image: placeholderSneaker,
+      tag: "Best seller",
+    });
+    addBatch(10, 10, {
+      baseName: "Avero PrimeCourt Sneaker",
+      gender: "men",
+      category: "men-sneakers",
+      tagline: "Court-inspired profile with soft foam midsole.",
+      price: 3490,
+      discountPrice: 2690,
+      image: placeholderSneaker,
+      tag: "Hot new",
+    });
+    addBatch(20, 10, {
+      baseName: "Avero Classic Derby",
+      gender: "men",
+      category: "men-formal",
+      tagline: "Formal lace-ups for office & occasions.",
+      price: 3890,
+      discountPrice: 2990,
+      image: placeholderFormal,
+      tag: "Office favourite",
+    });
+    addBatch(30, 10, {
+      baseName: "Avero Regal Oxford",
+      gender: "men",
+      category: "men-formal",
+      tagline: "Polished oxford with slim elegant profile.",
+      price: 4190,
+      discountPrice: 3190,
+      image: placeholderFormal,
+      tag: "Premium",
+    });
+    addBatch(40, 10, {
+      baseName: "Avero City Loafer",
+      gender: "men",
+      category: "men-loafers",
+      tagline: "Easy slip-on loafers with cushioned footbed.",
+      price: 3390,
+      discountPrice: 2590,
+      image: placeholderSneaker,
+      tag: "Everyday",
+    });
+    addBatch(50, 10, {
+      baseName: "Avero Weekender Loafer",
+      gender: "men",
+      category: "men-loafers",
+      tagline: "Soft driving-style loafer for all-day chill.",
+      price: 3490,
+      discountPrice: 2690,
+      image: placeholderSneaker,
+      tag: "Weekend pick",
+    });
+    addBatch(60, 10, {
+      baseName: "Avero Ridge Boot",
+      gender: "men",
+      category: "men-boots",
+      tagline: "High-ankle boots with deep-lug outsole grip.",
+      price: 4490,
+      discountPrice: 3490,
+      image: placeholderBoot,
+      tag: "Rider’s choice",
+    });
+    addBatch(70, 10, {
+      baseName: "Avero Trailguard Boot",
+      gender: "men",
+      category: "men-boots",
+      tagline: "Weather-ready boot with padded collar.",
+      price: 4690,
+      discountPrice: 3590,
+      image: placeholderBoot,
+      tag: "Limited stock",
+    });
+    addBatch(80, 10, {
+      baseName: "Avero Muse Heel",
+      gender: "women",
+      category: "women-heels",
+      tagline: "Mid-heel sandals for weddings & receptions.",
+      price: 3590,
+      discountPrice: 2690,
+      image: placeholderHeel,
+      tag: "Party pick",
+    });
+    addBatch(90, 10, {
+      baseName: "Avero Cloudstep Runner",
+      gender: "unisex",
+      category: "unisex-running",
+      tagline: "Breathable mesh runners for gym & morning runs.",
+      price: 3790,
+      discountPrice: 2890,
+      image: placeholderRun,
+      tag: "Training",
+    });
+
+    // ========= FILTER + RENDER =========
+    const productGrid = document.getElementById("productGrid");
+    const productCountLabel = document.getElementById("productCountLabel");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const categoryCards = document.querySelectorAll(".category-card");
+
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    function matchesFilter(product) {
+      if (activeFilter === "all") return true;
+      if (activeFilter === "men" && product.gender === "men") return true;
+      if (activeFilter === "women" && product.gender === "women") return true;
+      if (activeFilter === "unisex" && product.gender === "unisex") return true;
+      if (product.category === activeFilter) return true;
+      return false;
+    }
+
+    function matchesSearch(product) {
+      if (!searchQuery.trim()) return true;
+      const q = searchQuery.toLowerCase();
+      return (
+        product.name.toLowerCase().includes(q) ||
+        product.tagline.toLowerCase().includes(q)
+      );
+    }
+
+    function discountPercent(p) {
+      if (!p.discountPrice || p.discountPrice >= p.price) return 0;
+      return Math.round((1 - p.discountPrice / p.price) * 100);
+    }
+
+    function sortProducts(list) {
+      const mode = sortSelect.value;
+      const sorted = [...list];
+      if (mode === "price-asc") {
+        sorted.sort((a, b) => (a.discountPrice || a.price) - (b.discountPrice || b.price));
+      } else if (mode === "price-desc") {
+        sorted.sort((a, b) => (b.discountPrice || b.price) - (a.discountPrice || a.price));
+      } else if (mode === "discount-desc") {
+        sorted.sort((a, b) => discountPercent(b) - discountPercent(a));
+      } // featured = original order
+      return sorted;
+    }
+
+    function renderProducts() {
+      productGrid.innerHTML = "";
+      let visible = products.filter((p) => matchesFilter(p) && matchesSearch(p));
+      visible = sortProducts(visible);
+
+      visible.forEach((product) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const off = discountPercent(product);
+        const hasDiscount = off > 0;
+
+        card.innerHTML = `
+          ${hasDiscount
+            ? `<span class="badge-sale">-${off}%</span>`
+            : ""}
+          ${
+            product.tag
+              ? `<span class="badge-tag">${product.tag}</span>`
+              : ""
+          }
+          <div class="card-inner">
+            <div class="product-img-wrap">
+              <img src="${product.image}" alt="${product.name}" loading="lazy" class="product-img" />
+            </div>
+            <div class="product-meta">
+              <div>
+                <h3 class="product-name">${product.name}</h3>
+                <p class="product-tagline">${product.tagline}</p>
+              </div>
+              <span class="pill-category">${
+                product.gender === "men"
+                  ? "MEN"
+                  : product.gender === "women"
+                  ? "WOMEN"
+                  : "UNISEX"
+              }</span>
+            </div>
+            <div class="product-bottom">
+              <div class="price-block">
+                <div class="price-row">
+                  <span class="price-current">৳${
+                    product.discountPrice || product.price
+                  }</span>
+                  ${
+                    hasDiscount
+                      ? `<span class="price-old">৳${product.price}</span>
+                         <span class="price-off">Save ${off}%</span>`
+                      : ""
+                  }
+                </div>
+                <span class="price-note">Size 39–46 · In stock</span>
+              </div>
+              <button class="btn-add" data-id="${product.id}">
+                <span>＋</span> Add
+              </button>
+            </div>
+            <div class="card-footer-row">
+              <span>Free size exchange within 3 days (Dhaka).</span>
+              <button data-detail="${product.id}">Details</button>
+            </div>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+
+      productCountLabel.textContent = `${visible.length} of ${products.length} pairs shown`;
+      hookProductButtons();
+    }
+
+    function setFilter(value) {
+      activeFilter = value;
+      filterButtons.forEach((b) =>
+        b.classList.toggle("active", b.dataset.filter === value)
+      );
+      renderProducts();
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+    });
+
+    categoryCards.forEach((card) => {
+      card.addEventListener("click", () => setFilter(card.dataset.cat));
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value || "";
+      renderProducts();
+    });
+
+    sortSelect.addEventListener("change", () => renderProducts());
+
+    // Simple detail popup with alert (can be upgraded to modal later)
+    function showDetails(productId) {
+      const p = products.find((x) => x.id === productId);
+      if (!p) return;
+      alert(
+        `${p.name}\n\nCategory: ${p.category.replace("-", " ")}\nGender: ${
+          p.gender
+        }\nPrice: ৳${p.discountPrice || p.price}${
+          p.discountPrice ? " (M.R.P ৳" + p.price + ")" : ""
+        }\n\nDetails:\n${p.tagline}\n\nThis is a demo description area.`
+      );
+    }
+
+    function hookProductButtons() {
+      document.querySelectorAll(".btn-add").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = parseInt(btn.dataset.id, 10);
+          addToCart(id);
+        });
+      });
+
+      document.querySelectorAll('[data-detail]').forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = parseInt(btn.getAttribute("data-detail"), 10);
+          showDetails(id);
+        });
+      });
+    }
+
+    // ========= CART =========
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const cartListEl = document.getElementById("cartList");
+    const cartCountEl = document.getElementById("cartCount");
+    const cartSubtitle = document.getElementById("cartSubtitle");
+    const cartItemsCountEl = document.getElementById("cartItemsCount");
+    const cartSubtotalEl = document.getElementById("cartSubtotal");
+    const cartCouponDiscountEl = document.getElementById("cartCouponDiscount");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const couponInput = document.getElementById("couponInput");
+    const applyCouponBtn = document.getElementById("applyCouponBtn");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    let cart = [];
+    let coupon = null;
+
+    function openCart() {
+      cartBackdrop.classList.add("show");
+    }
+
+    function closeCart() {
+      cartBackdrop.classList.remove("show");
+    }
+
+    openCartBtn.addEventListener("click", openCart);
+    closeCartBtn.addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", (e) => {
+      if (e.target === cartBackdrop) closeCart();
+    });
+
+    function addToCart(productId) {
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const product = products.find((p) => p.id === productId);
+        if (!product) return;
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      renderCart();
+    }
+
+    function calculateTotals() {
+      let subtotal = 0;
+      let items = 0;
+      cart.forEach((item) => {
+        subtotal += (item.discountPrice || item.price) * item.qty;
+        items += item.qty;
+      });
+
+      let couponDiscount = 0;
+      if (coupon && coupon.type === "percent") {
+        couponDiscount = Math.round(subtotal * coupon.value);
+      }
+
+      const total = subtotal - couponDiscount;
+
+      return { subtotal, items, couponDiscount, total };
+    }
+
+    function renderCart() {
+      cartListEl.innerHTML = "";
+      if (!cart.length) {
+        cartSubtitle.textContent = "No pairs added yet.";
+        cartItemsCountEl.textContent = "0";
+        cartSubtotalEl.textContent = "৳0";
+        cartCouponDiscountEl.textContent = "৳0";
+        cartTotalEl.textContent = "৳0";
+        cartCountEl.textContent = "0";
+        return;
+      }
+
+      const { subtotal, items, couponDiscount, total } = calculateTotals();
+
+      cartSubtitle.textContent = `${items} item${items > 1 ? "s" : ""} in cart`;
+      cartItemsCountEl.textContent = String(items);
+      cartSubtotalEl.textContent = "৳" + subtotal;
+      cartCouponDiscountEl.textContent = "৳" + couponDiscount;
+      cartTotalEl.textContent = "৳" + total;
+      cartCountEl.textContent = String(items);
+
+      cart.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div class="cart-thumb">
+            <img src="${item.image}" alt="${item.name}" />
+          </div>
+          <div class="cart-main">
+            <div class="cart-name">${item.name}</div>
+            <div class="cart-meta">
+              ${
+                item.gender === "men"
+                  ? "MEN"
+                  : item.gender === "women"
+                  ? "WOMEN"
+                  : "UNISEX"
+              } · Size 42 (demo)
+            </div>
+          </div>
+          <div class="cart-actions">
+            <div class="cart-price">৳${
+              (item.discountPrice || item.price) * item.qty
+            }</div>
+            <div class="qty-controls">
+              <button data-id="${item.id}" data-action="dec">−</button>
+              <span>${item.qty}</span>
+              <button data-id="${item.id}" data-action="inc">＋</button>
+            </div>
+            <button class="cart-remove" data-id="${item.id}">Remove</button>
+          </div>
+        `;
+        cartListEl.appendChild(row);
+      });
+
+      // Attach events
+      cartListEl.querySelectorAll(".qty-controls button").forEach((btn) => {
+        const id = parseInt(btn.dataset.id, 10);
+        const action = btn.dataset.action;
+        btn.addEventListener("click", () =>
+          updateQty(id, action === "inc" ? 1 : -1)
+        );
+      });
+
+      cartListEl.querySelectorAll(".cart-remove").forEach((btn) => {
+        const id = parseInt(btn.dataset.id, 10);
+        btn.addEventListener("click", () => removeFromCart(id));
+      });
+    }
+
+    applyCouponBtn.addEventListener("click", () => {
+      const code = couponInput.value.trim().toUpperCase();
+      if (!code) {
+        coupon = null;
+        renderCart();
+        alert("Coupon removed.");
+        return;
+      }
+      if (code === "AVERO10") {
+        coupon = { type: "percent", value: 0.1, code };
+        renderCart();
+        alert("Coupon applied: 10% off (demo).");
+      } else {
+        coupon = null;
+        renderCart();
+        alert("Invalid coupon for this demo.");
+      }
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      if (!cart.length) {
+        alert("Your cart is empty.");
+        return;
+      }
+      const { total, items } = calculateTotals();
+      alert(
+        `Demo checkout:\n\nItems: ${items}\nPayable: ৳${total}\n\nIn live version this button will:\n• Send order to your backend / Google Sheet / WhatsApp\n• or open payment gateway page.`
+      );
+    });
+
+    // ========= INIT =========
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
